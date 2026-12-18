@@ -1,0 +1,14 @@
+{
+  "name": "customer-delivery-connector",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "report": "node src/cli.mjs",
+    "test": "node --test test/smoke.test.mjs test/public.test.mjs"
+  }
+}
