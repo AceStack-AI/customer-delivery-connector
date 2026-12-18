@@ -20,6 +20,6 @@ Requires Node.js 22 or later and Git. View the default report at `http://127.0.0
 
 Open the pinned exercise at [AceStack AI](https://acestack.ai/repository-interview). Keep tenant isolation and preserve the customer-visible receipt interface. Explain how you would verify the repair in a pilot.
 
-## Challenge · Reconcile corrections in the customer worklist
+## Challenge · Keep old and new pickup feeds compatible
 
-A customer's acceptance report counts import attempts instead of current pickup receipts. Choose the newest sequence for each valid business ID in the selected tenant and time window. Retain malformed records in the error queue without inventing a business identity. Ignore duplicate deliveries and do not let an older event arriving late override a correction. Verify the corrected counts, worklist and date boundary.
+The customer is rolling out v2 in batches. Some v2 producers still send a flat `trackingRef`. Others send a structured `tracking.id` and may repeat the flat value while migrating. Either one is valid. When both are present they must agree. For pairs `pickupId/id`, `site/branchCode`, and `pickupTime/scheduledAt`, preserve agreeing aliases and reject conflicts. Keep legacy v1 clients working. Expose invalid records in the operator error queue and show how duplicate events affect pilot acceptance.
